@@ -1,7 +1,8 @@
 import { useId, type ComponentProps } from 'react';
-import styles from './TextField.module.css';
+import { Field, FieldError, FieldLabel } from './ui/field.tsx';
+import { Input } from './ui/input.tsx';
 
-interface TextFieldProps extends Omit<ComponentProps<'input'>, 'id'> {
+interface TextFieldProps extends Omit<ComponentProps<typeof Input>, 'id'> {
   label: string;
   error?: string | undefined;
 }
@@ -12,19 +13,15 @@ export function TextField({ label, error, ...input }: TextFieldProps) {
   const errorId = `${id}-error`;
 
   return (
-    <div className={styles.field}>
-      <label htmlFor={id}>{label}</label>
-      <input
+    <Field data-invalid={error ? true : undefined}>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <Input
         {...input}
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
       />
-      {error && (
-        <p id={errorId} className={styles.error}>
-          {error}
-        </p>
-      )}
-    </div>
+      <FieldError id={errorId}>{error}</FieldError>
+    </Field>
   );
 }

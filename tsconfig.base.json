@@ -3,6 +3,8 @@
     "target": "ES2023",
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    // `@/` means `src/`. shadcn/ui needs it; vite.config.ts reads it from here.
+    "paths": { "@/*": ["./src/*"] },
 
     "strict": true,
     "noUncheckedIndexedAccess": true,

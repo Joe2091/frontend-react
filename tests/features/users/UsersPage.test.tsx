@@ -150,6 +150,7 @@ describe('adding a user', () => {
       'Invalid email address',
     );
     expect(screen.getByLabelText('Name')).toBeValid();
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    // The general message would only repeat what the field already says.
+    expect(screen.queryByText('Invalid request body')).not.toBeInTheDocument();
   });
 });

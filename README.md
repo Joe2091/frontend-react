@@ -1,20 +1,22 @@
 # React Frontend Template
 
-A starting point for web apps with React, Vite and TypeScript. It is made to work with
+A starting point for web apps with React, Vite, TypeScript and
+[shadcn/ui](https://ui.shadcn.com). It is made to work with
 [TSProject](https://github.com/Joe2091/TSProject), the matching backend template, and can be
 pointed at any other REST API.
 
-**Included:** page navigation, a typed connection to the backend, loading and error states,
+**Included:** shadcn/ui components, page navigation, a typed connection to the backend, loading and error states,
 forms that show the backend's validation messages, light and dark colours, tests, linting and
 GitHub Actions checks.
 
-**Left for you to add:** login, a component library and hosting.
+**Left for you to add:** login and hosting.
 
 **Contents:**
 [Start a new project](#start-a-new-project) ·
 [Run it](#run-it) ·
 [How it is laid out](#how-it-is-laid-out) ·
 [Make the example yours](#make-the-example-yours) ·
+[Components and styling](#components-and-styling) ·
 [When the backend changes](#when-the-backend-changes) ·
 [Swap a part](#swap-a-part) ·
 [Putting it online](#putting-it-online)
@@ -136,8 +138,9 @@ src/
       UsersPage.tsx        what you see
       UserForm.tsx         the form
       users.api.ts         loading and saving  ← only this file calls the backend
-      users.module.css     styles for this feature only
-  shared/                layout, form fields, error messages and styles.css
+  shared/                layout, form fields, error messages
+    styles.css             colours, font and corner size for the whole app
+    ui/                    shadcn/ui components
 tests/                   follows the same layout as src/
 ```
 
@@ -172,7 +175,7 @@ for file in $(git ls-files src/features/products tests/features/products); do ne
 Rename everything inside them, and everywhere that uses them:
 
 ```bash
-git ls-files src/app.tsx src/shared src/features tests/app.test.tsx tests/features | xargs perl -pi -e 's/USER/PRODUCT/g; s/User(?!Event|-event)/Product/g; s/user(?!Event|-event)/product/g'
+git ls-files src/app.tsx src/shared/Layout.tsx src/features tests/app.test.tsx tests/features | xargs perl -pi -e 's/USER/PRODUCT/g; s/User(?!Event|-event)/Product/g; s/user(?!Event|-event)/product/g'
 ```
 
 With the renamed backend running, update the API types and check the result:
@@ -200,6 +203,37 @@ If it needs data, add a `*.api.ts` file like `src/features/users/users.api.ts`.
    `src/features/home/HomePage.tsx`.
 3. Run `npm run check`.
 
+## Components and styling
+
+The components come from [shadcn/ui](https://ui.shadcn.com/docs/components). Their code is
+copied into `src/shared/ui/`, so it belongs to your project and you can change it.
+
+The template starts with the few it uses: button, input, field, label, separator and alert. Add
+another by name, for example a pop-up dialog:
+
+```bash
+npx shadcn add dialog
+```
+
+Then use it in a page:
+
+```tsx
+import { Dialog, DialogContent } from '../../shared/ui/dialog.tsx';
+```
+
+- **Change the look of everything:** edit the variables in `src/shared/styles.css`. The
+  [theme page](https://ui.shadcn.com/themes) can generate a set of colours to paste in. Put the
+  ones it lists under `.dark` inside the `prefers-color-scheme: dark` block.
+- **Style one thing:** use [Tailwind CSS](https://tailwindcss.com/docs) classes, such as
+  `className="mt-4 text-sm"`. `npm run format` keeps them in a consistent order.
+- **Dark mode** follows the visitor's device. To add a switch instead, follow the
+  [shadcn/ui guide](https://ui.shadcn.com/docs/dark-mode/vite).
+- **See what changed upstream:** `npx shadcn add button --diff` compares your copy with the
+  latest version.
+
+`npm run lint` and `npm run format` skip `src/shared/ui/`, so those files stay easy to compare.
+The type checker still covers them.
+
 ## When the backend changes
 
 The types in `src/api/schema.d.ts` come from the backend's own description of its API. With the
@@ -220,8 +254,8 @@ exact lines to fix. Commit the updated file.
 
 | To change               | Edit                                                                                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Colours, spacing, fonts | The variables at the top of `src/shared/styles.css`                                                                            |
-| Buttons, fields, layout | The components in `src/shared/`. To use a component library, wrap its components here                                          |
+| Colours, corners, font  | The variables in `src/shared/styles.css`                                                                                       |
+| Buttons, fields, layout | The components in `src/shared/`. Pages use these, so another component library would replace what is inside them               |
 | The backend             | `src/api/` and each feature's `*.api.ts`. For another API with an OpenAPI description, change `api:generate` in `package.json` |
 | How data is loaded      | Each feature's `*.api.ts`, and `src/shared/query-client.ts`                                                                    |
 
@@ -248,6 +282,7 @@ and API keys in the backend.
 
 ## Good to know
 
+- `@/` in an import means `src/`. shadcn/ui writes its imports that way.
 - TypeScript stays on version 6 until the linter, `typescript-eslint`, supports version 7.
 - `package.json` has an `overrides` entry because `openapi-typescript` only lists TypeScript 5,
   though it works with 6. Remove the entry once it lists 6.
