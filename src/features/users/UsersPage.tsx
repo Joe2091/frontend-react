@@ -1,10 +1,10 @@
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { ErrorMessage } from '../../shared/ErrorMessage.tsx';
 import { Page } from '../../shared/Page.tsx';
 import { Pagination } from '../../shared/Pagination.tsx';
+import { TextLink } from '../../shared/TextLink.tsx';
 import { UserForm } from './UserForm.tsx';
 import { USERS_PER_PAGE, useUsers, type User } from './users.api.ts';
-import styles from './users.module.css';
 
 export function UsersPage() {
   const [searchParams] = useSearchParams();
@@ -27,7 +27,7 @@ function Users({ page }: { page: number }) {
   if (data.items.length === 0) {
     return (
       <p>
-        There are no users on this page. <Link to="?">Go to the first page</Link>
+        There are no users on this page. <TextLink to="?">Go to the first page</TextLink>
       </p>
     );
   }
@@ -44,11 +44,14 @@ function Users({ page }: { page: number }) {
 
 function UserList({ users }: { users: User[] }) {
   return (
-    <ul className={styles.list}>
+    <ul className="divide-y text-sm">
       {users.map((user) => (
-        <li key={user.id}>
+        <li
+          key={user.id}
+          className="flex flex-wrap justify-between gap-x-4 py-3 wrap-anywhere"
+        >
           <span>{user.name}</span>
-          <span className={styles.email}>{user.email}</span>
+          <span className="text-muted-foreground">{user.email}</span>
         </li>
       ))}
     </ul>

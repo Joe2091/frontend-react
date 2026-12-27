@@ -1,4 +1,6 @@
-import styles from './ErrorMessage.module.css';
+import { CircleAlert } from 'lucide-react';
+import { Alert, AlertAction, AlertTitle } from './ui/alert.tsx';
+import { Button } from './ui/button.tsx';
 
 interface ErrorMessageProps {
   error: Error;
@@ -8,13 +10,16 @@ interface ErrorMessageProps {
 /** Shows a problem where it happened, and is read out by screen readers. */
 export function ErrorMessage({ error, onRetry }: ErrorMessageProps) {
   return (
-    <div className={styles.box} role="alert">
-      <p>{error.message}</p>
+    <Alert variant="destructive">
+      <CircleAlert aria-hidden />
+      <AlertTitle>{error.message}</AlertTitle>
       {onRetry && (
-        <button type="button" onClick={onRetry}>
-          Try again
-        </button>
+        <AlertAction>
+          <Button variant="outline" size="xs" onClick={onRetry}>
+            Try again
+          </Button>
+        </AlertAction>
       )}
-    </div>
+    </Alert>
   );
 }

@@ -12,9 +12,9 @@ export function Page({ title, children }: PageProps) {
   }, [title]);
 
   return (
-    <>
-      <h1>{title}</h1>
+    <div className="space-y-6">
+      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
       {children}
-    </>
+    </div>
   );
 }

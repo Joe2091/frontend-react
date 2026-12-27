@@ -5,7 +5,8 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['dist', 'coverage', 'src/api/schema.d.ts']),
+  // src/shared/ui is left as shadcn/ui writes it, so it can be compared and updated.
+  globalIgnores(['dist', 'coverage', 'src/api/schema.d.ts', 'src/shared/ui']),
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   reactHooks.configs.flat.recommended,
